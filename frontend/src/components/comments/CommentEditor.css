@@ -1,0 +1,46 @@
+.comment-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.comment-editor-input {
+  min-height: var(--sp-10);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  padding: var(--sp-2);
+}
+
+.comment-editor-mentions {
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.comment-editor-mention-item {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  padding: var(--sp-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.comment-editor-mention-item:hover {
+  background: var(--bg-surface);
+}
+
+.comment-editor-mention-name {
+  color: var(--text-secondary);
+}
+
+.comment-editor-mention-empty {
+  margin: 0;
+  padding: var(--sp-2);
+  color: var(--text-secondary);
+}

@@ -1,0 +1,113 @@
+.comment-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: none;
+  background-color: transparent;
+  width: 100%;
+}
+
+.comment-avatar-wrapper {
+  flex-shrink: 0;
+}
+
+.comment-content-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.comment-author-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+.comment-author-name:hover {
+  text-decoration: underline;
+}
+
+.comment-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.comment-text {
+  font-size: 0.95rem;
+  color: var(--text-default);
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  margin-bottom: 0.25rem;
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.35rem;
+}
+
+.comment-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border: none;
+  background: transparent;
+  color: var(--text-default);
+  cursor: pointer;
+  border-radius: 9999px;
+  transition: background-color 0.2s, color 0.2s;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.comment-action-btn:hover {
+  background-color: var(--surface-hover);
+  color: var(--text-heading);
+}
+
+.comment-action-btn.icon-only {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.comment-action-btn.text-btn {
+  padding: 0.35rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.comment-action-btn.danger:hover {
+  color: var(--text-danger);
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.comment-action-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.comment-vote-count {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  min-width: 20px;
+  text-align: center;
+}
+
+.comment-card-children {
+  margin-top: var(--sp-1);
+  border-left: 1px solid var(--border-strong);
+  padding-left: var(--sp-2);
+}

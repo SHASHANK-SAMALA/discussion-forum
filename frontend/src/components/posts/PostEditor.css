@@ -1,0 +1,113 @@
+.post-editor {
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.post-editor-label {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+}
+
+.post-editor-content {
+  min-height: var(--sp-16);
+  resize: vertical;
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  padding: var(--sp-4);
+  font-size: var(--text-base);
+  font-family: inherit;
+  line-height: var(--lh-normal);
+  transition: border-color var(--t-base), box-shadow var(--t-base);
+}
+
+.post-editor-content::placeholder {
+  color: var(--text-muted);
+}
+
+.post-editor-content:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.post-editor-media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  background: var(--bg-elevated);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-default);
+}
+
+.post-editor-media-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.post-editor-media-label input[type='file'] {
+  display: none;
+}
+
+.post-editor-media-label::before {
+  content: 'Choose file';
+  display: inline-block;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--bg-page);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  width: fit-content;
+}
+
+.post-editor-media-label:hover::before {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.post-editor-media-status {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+}
+
+.post-editor-media-error {
+  font-size: var(--text-sm);
+  color: var(--danger);
+  font-weight: var(--fw-medium);
+}
+
+@media (max-width: 640px) {
+  .post-editor {
+    padding: var(--sp-4);
+    gap: var(--sp-3);
+  }
+
+  .post-editor-content {
+    min-height: 180px;
+    padding: var(--sp-3);
+  }
+
+  .post-editor-media {
+    padding: var(--sp-2);
+  }
+}

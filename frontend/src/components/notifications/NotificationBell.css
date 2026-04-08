@@ -1,0 +1,52 @@
+.notification-bell-wrap {
+  position: relative;
+}
+
+.notification-bell {
+  position: relative;
+  width: var(--sp-8);
+  height: var(--sp-8);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--t-base), background var(--t-base), color var(--t-base), transform var(--t-fast);
+}
+
+.notification-bell:hover {
+  background: var(--bg-elevated);
+}
+
+.notification-bell.is-open {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.notification-bell:active {
+  transform: translateY(1px);
+}
+
+.notification-bell-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.notification-badge {
+  position: absolute;
+  top: var(--sp-1);
+  right: var(--sp-1);
+  min-width: var(--sp-4);
+  height: var(--sp-4);
+  border-radius: var(--r-full);
+  background: var(--danger);
+  color: var(--accent-text);
+  font-size: var(--text-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

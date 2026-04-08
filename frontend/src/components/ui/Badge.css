@@ -1,0 +1,23 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-full);
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+
+.badge--admin {
+  color: var(--role-admin);
+  background: var(--danger-muted);
+}
+
+.badge--moderator {
+  color: var(--role-mod);
+  background: var(--warning-muted);
+}
+
+.badge--member {
+  color: var(--role-member);
+  background: var(--bg-elevated);
+}

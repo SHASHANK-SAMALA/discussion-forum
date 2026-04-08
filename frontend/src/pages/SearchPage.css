@@ -1,0 +1,31 @@
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+  padding: var(--sp-5);
+}
+
+.search-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.search-title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.search-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.search-error {
+  margin: 0;
+  color: var(--danger);
+}

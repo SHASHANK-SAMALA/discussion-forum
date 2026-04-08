@@ -1,0 +1,11 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+.pagination-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}

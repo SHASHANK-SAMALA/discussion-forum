@@ -1,0 +1,38 @@
+.create-post-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+  padding: var(--sp-5);
+}
+
+.create-post-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.create-post-title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.create-post-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.create-post-error {
+  margin: 0;
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .create-post-page {
+    padding: var(--sp-4);
+    border-radius: var(--r-md);
+  }
+}

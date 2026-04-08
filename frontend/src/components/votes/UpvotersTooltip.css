@@ -1,0 +1,105 @@
+.upvoters-tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.upvoters-trigger {
+  display: inline-block;
+}
+
+.upvoters-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 200px;
+  max-width: 300px;
+  max-height: 300px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.upvoters-tooltip-header {
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-hover);
+}
+
+.upvoters-tooltip-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.upvoters-tooltip-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.upvoters-tooltip-list::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+.upvoters-tooltip-list::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+
+.upvoters-tooltip-empty {
+  padding: var(--sp-4);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.upvoters-tooltip-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  text-decoration: none;
+  background: transparent;
+  transition: background var(--t-fast);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.upvoters-tooltip-item:last-child {
+  border-bottom: none;
+}
+
+.upvoters-tooltip-item:hover {
+  background: var(--bg-hover);
+}
+
+.upvoters-tooltip-username {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: var(--fw-medium);
+}
+
+.upvoters-tooltip-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.upvoters-tooltip-info strong {
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+.upvoters-tooltip-info span {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--lh-tight);
+}

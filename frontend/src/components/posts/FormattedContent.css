@@ -1,0 +1,56 @@
+.formatted-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.formatted-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.formatted-media {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface-hover);
+}
+
+.formatted-image {
+  max-height: 500px;
+  object-fit: contain;
+  align-self: flex-start;
+}
+
+.formatted-video {
+  max-height: 600px;
+  width: 100%;
+  object-fit: contain;
+  outline: none;
+}
+
+/* Preview constraints */
+.formatted-content--preview .formatted-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.formatted-content--preview .formatted-image,
+.formatted-content--preview .formatted-video {
+  display: none;
+}
+
+/* Remove bottom margin if inside preview so it fits card paddings nicely */
+.formatted-content--preview {
+  margin-bottom: 0.5rem;
+}

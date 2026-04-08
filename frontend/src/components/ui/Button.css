@@ -1,0 +1,74 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-default);
+  transition: background var(--t-base), transform var(--t-fast), opacity var(--t-base);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:disabled,
+.button.is-loading {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.button--sm {
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--text-sm);
+}
+
+.button--md {
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--text-base);
+}
+
+.button--lg {
+  padding: var(--sp-3) var(--sp-5);
+  font-size: var(--text-lg);
+}
+
+.button--primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.button--primary:hover {
+  background: var(--accent-hover);
+}
+
+.button--secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.button--secondary:hover {
+  background: var(--bg-overlay);
+}
+
+.button--ghost {
+  background: var(--bg-page);
+  color: var(--text-secondary);
+}
+
+.button--ghost:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.button--danger {
+  background: var(--danger);
+  color: var(--accent-text);
+  border-color: var(--danger);
+}
+
+.button--danger:hover {
+  background: var(--danger-hover);
+}

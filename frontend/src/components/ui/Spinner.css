@@ -1,0 +1,26 @@
+.spinner {
+  display: inline-block;
+  border-style: solid;
+  border-color: var(--border-default);
+  border-top-color: var(--accent);
+  border-radius: var(--r-full);
+  animation: spin 600ms linear infinite;
+}
+
+.spinner--sm {
+  width: var(--sp-3);
+  height: var(--sp-3);
+  border-width: var(--sp-1);
+}
+
+.spinner--md {
+  width: var(--sp-4);
+  height: var(--sp-4);
+  border-width: var(--sp-1);
+}
+
+.spinner--lg {
+  width: var(--sp-6);
+  height: var(--sp-6);
+  border-width: var(--sp-1);
+}

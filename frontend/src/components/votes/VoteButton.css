@@ -1,0 +1,31 @@
+.vote-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-full);
+  background: var(--bg-page);
+  padding: 2px var(--sp-1);
+}
+
+.vote-btn {
+  width: var(--sp-6);
+  height: var(--sp-6);
+  border-radius: var(--r-full);
+  border: none;
+  background: transparent;
+  color: var(--vote-down);
+  transition: background var(--t-base), color var(--t-base), transform var(--t-fast);
+}
+
+.vote-btn:hover {
+  background: var(--vote-active-bg);
+  transform: translateY(-1px);
+}
+
+.vote-count {
+  color: var(--text-primary);
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+}
