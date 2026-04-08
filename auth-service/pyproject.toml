@@ -1,0 +1,33 @@
+[project]
+name = "auth-service"
+version = "0.1.0"
+description = "Discussion Forum auth service"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic",
+    "asyncpg",
+    "bcrypt==4.0.1",
+    "fastapi",
+    "passlib==1.7.4",
+    "pydantic-settings",
+    "python-dotenv",
+    "python-jose[cryptography]",
+    "slowapi",
+    "sqlalchemy",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11.5",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [
+    "alembic/versions",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
