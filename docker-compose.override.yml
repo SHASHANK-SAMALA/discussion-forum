@@ -1,0 +1,13 @@
+services:
+  # Local development only: expose DB ports for pgAdmin / direct SQL debugging.
+  auth-db:
+    ports:
+      - "5433:5432"
+
+  forum-db:
+    ports:
+      - "5434:5432"
+
+  notif-db:
+    ports:
+      - "5435:5432"

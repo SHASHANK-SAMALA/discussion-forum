@@ -1,0 +1,126 @@
+services:
+  # app services and databases are intentionally unexposed in base compose.
+  # local pgAdmin/debug port mappings live in docker-compose.override.yml only.
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - auth-service
+      - forum-service
+      - notification-service
+      - frontend
+    networks:
+      - forum_network
+
+  auth-service:
+    build: ./auth-service
+    env_file: ./auth-service/.env
+    environment:
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+    depends_on:
+      auth-db:
+        condition: service_healthy
+    networks:
+      - forum_network
+
+  forum-service:
+    build: ./forum-service
+    env_file: ./forum-service/.env
+    environment:
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+    depends_on:
+      forum-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - forum_network
+    volumes:
+      - media_data:/app/uploads
+
+  notification-service:
+    build: ./notification-service
+    env_file: ./notification-service/.env
+    environment:
+      - INTERNAL_SERVICE_KEY=${INTERNAL_SERVICE_KEY}
+    depends_on:
+      notif-db:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    networks:
+      - forum_network
+
+  frontend:
+    build: ./frontend
+    networks:
+      - forum_network
+
+  auth-db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ${AUTH_DB_NAME}
+      POSTGRES_USER: ${AUTH_DB_USER}
+      POSTGRES_PASSWORD: ${AUTH_DB_PASSWORD}
+    volumes:
+      - auth_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${AUTH_DB_USER} -d ${AUTH_DB_NAME}"]
+      interval: 5s
+      retries: 5
+    networks:
+      - forum_network
+
+  forum-db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ${FORUM_DB_NAME}
+      POSTGRES_USER: ${FORUM_DB_USER}
+      POSTGRES_PASSWORD: ${FORUM_DB_PASSWORD}
+    volumes:
+      - forum_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${FORUM_DB_USER} -d ${FORUM_DB_NAME}"]
+      interval: 5s
+      retries: 5
+    networks:
+      - forum_network
+
+  notif-db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ${NOTIF_DB_NAME}
+      POSTGRES_USER: ${NOTIF_DB_USER}
+      POSTGRES_PASSWORD: ${NOTIF_DB_PASSWORD}
+    volumes:
+      - notif_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${NOTIF_DB_USER} -d ${NOTIF_DB_NAME}"]
+      interval: 5s
+      retries: 5
+    networks:
+      - forum_network
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 5
+    networks:
+      - forum_network
+
+volumes:
+  auth_db_data:
+  forum_db_data:
+  notif_db_data:
+  media_data:
+
+networks:
+  forum_network:
+    driver: bridge
