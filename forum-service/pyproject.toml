@@ -1,0 +1,35 @@
+[project]
+name = "forum-service"
+version = "0.1.0"
+description = "Discussion Forum forum service"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.111.0",
+    "uvicorn[standard]==0.29.0",
+    "sqlalchemy[asyncio]==2.0.30",
+    "asyncpg==0.29.0",
+    "alembic==1.13.1",
+    "pydantic==2.7.1",
+    "pydantic-settings==2.2.1",
+    "httpx==0.27.0",
+    "redis==5.0.4",
+    "python-jose[cryptography]==3.3.0",
+    "faker==25.2.0",
+    "aiofiles==23.2.1",
+    "bleach==6.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11.5",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [
+    "alembic/versions",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
